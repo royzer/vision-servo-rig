@@ -1,0 +1,5 @@
+west
+build123d
+ocp-viewer
+opencv-python
+numpy

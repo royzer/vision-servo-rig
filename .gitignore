@@ -1,0 +1,8 @@
+.venv/
+build/
+.vscode/
+**/__pycache__
+mpu/camera_calibration.npz
+**/temp.py
+.DS_Store
+private-docs/

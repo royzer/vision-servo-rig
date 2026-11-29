@@ -1,0 +1,41 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/dma/stm32_dma.h>
+
+/ {
+	zephyr,user {
+		enable-gpios = <&gpiog 14 GPIO_ACTIVE_LOW>;
+	};
+
+	aliases {
+		motor-uart = &lpuart1;
+		host-uart = &usart3;
+	};
+};
+
+&lpuart1_tx_pb6 {
+	/delete-property/ bias-pull-up;
+	/delete-property/ bias-pull-down;
+	drive-open-drain;
+	bias-disable;
+};
+
+&lpuart1 {
+	status = "okay";
+	pinctrl-0 = <&lpuart1_tx_pb6>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	data-bits = <8>;
+	parity = "none";
+	stop-bits = "1";
+	single-wire;
+};
+
+&usart3 {
+	status = "okay";
+	current-speed = <115200>;
+
+	dmas = <&gpdma1 0 26 (STM32_DMA_PERIPH_TX | STM32_DMA_PRIORITY_HIGH)>,
+           <&gpdma1 1 25 (STM32_DMA_PERIPH_RX | STM32_DMA_PRIORITY_HIGH)>;
+
+    dma-names = "tx", "rx";
+};

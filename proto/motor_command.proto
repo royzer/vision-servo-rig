@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package motor;
+
+message MotorCommand {
+    float speed = 1;
+    int32 ramp_interval = 2;
+    float ramp_percentage = 3;
+}
+
+
+message Response {
+    bool success = 1;
+    string reason = 2;
+}
