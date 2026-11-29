@@ -1,6 +1,10 @@
 # Velocity controlled image based vision servoing
 A ball tracker with a 3D-printable rig to mount the camera and stepper motor.
 
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/186ea100-1ac4-49c2-98ed-caa6e803b10e" width="80%" controls></video>
+</div>
+
 Main purpose of this project is to breakdown the problem of velocity controlled image based vision servoing into individual parts + learn the basics of each part + integrate them to build a functioning system.
 
 1. **Camera calibration:** Intrinsic calibration - Distortion and focal length
